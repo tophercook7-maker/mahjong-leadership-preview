@@ -41,12 +41,15 @@ export default {
       if (res) return res;
     }
 
-    return (
-      (await tryAsset("/404.html")) ||
-      new Response("Not found", {
-        status: 404,
-        headers: { "content-type": "text/plain; charset=utf-8" },
-      })
-    );
+    // 3. Not found. The asset comes back as a 200, so restate the status:
+    // otherwise search engines index every bad URL as a real page.
+    const notFound = await tryAsset("/404.html");
+    if (notFound) {
+      return new Response(notFound.body, { status: 404, headers: notFound.headers });
+    }
+    return new Response("Not found", {
+      status: 404,
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
   },
 };
