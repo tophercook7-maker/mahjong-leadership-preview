@@ -159,7 +159,7 @@ function openChapterGate(btn){
       <div class="fields" style="margin-top:12px">
         <button type="submit" class="btn btn-red" style="flex:1">Send Me the Chapter</button>
       </div>
-      <p class="note">You'll also be first to hear when the book is released. Unsubscribe any time.</p>
+      <p class="note">You'll also get leadership insights and book news from Maureen. Unsubscribe any time.</p>
       <p class="form-err" hidden>Please add your first name, last name, and a valid email address.</p>
     </form>`;
   band.insertAdjacentElement('afterend', gate);
@@ -208,7 +208,7 @@ function submitChapterGate(e){
               Download the chapter ↓</a>
           </p>
           <p class="note" style="margin-top:12px">If an email from Maureen A. Cahill asks you
-             to confirm, click the link — that's how you'll hear when the book is out.</p>
+             to confirm, click the link — that's how you'll get leadership insights and book news.</p>
         </div>`;
       const dl = wrap.querySelector('[data-chapter-dl]');
       if (dl) setTimeout(() => dl.click(), 350);
